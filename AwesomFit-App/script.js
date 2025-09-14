@@ -742,10 +742,83 @@ class FitTrackApp {
     }
     
     getExerciseImageHTML(exerciseId, exerciseName) {
-        // Developer-controlled image system
+        // Descriptive image naming system
         // Images should be placed in: images/exercises/
-        // Naming convention: exercise-{id}.jpg (e.g., exercise-1.jpg for Push-ups)
-        const imageFileName = `exercise-${exerciseId}.jpg`;
+        // Naming convention: descriptive names (e.g., pushups.jpg, squats.jpg)
+        const imageMap = {
+            // Chest Exercises
+            1: 'pushups.jpg',           // Push-ups
+            15: 'incline-pushups.jpg',  // Incline Push-ups
+            16: 'decline-pushups.jpg',  // Decline Push-ups
+            17: 'bench-press.jpg',      // Bench Press
+            53: 'incline-bench-press.jpg', // Incline Bench Press
+            18: 'dumbbell-flyes.jpg',   // Dumbbell Flyes
+            19: 'cable-crossover.jpg',  // Cable Crossover
+            2: 'chest-dips.jpg',        // Chest Dips
+            
+            // Back Exercises
+            3: 'pullups.jpg',           // Pull-ups
+            20: 'chinups.jpg',          // Chin-ups
+            21: 'lat-pulldown.jpg',     // Lat Pulldown
+            22: 'bent-over-rows.jpg',   // Bent Over Rows
+            4: 'deadlifts.jpg',         // Deadlifts
+            23: 'seated-cable-row.jpg', // Seated Cable Row
+            24: 'tbar-row.jpg',         // T-Bar Row
+            
+            // Leg Exercises
+            5: 'squats.jpg',            // Squats
+            29: 'barbell-squats.jpg',   // Barbell Squats
+            30: 'goblet-squats.jpg',    // Goblet Squats
+            6: 'lunges.jpg',            // Lunges
+            31: 'reverse-lunges.jpg',   // Reverse Lunges
+            32: 'walking-lunges.jpg',   // Walking Lunges
+            33: 'leg-press.jpg',        // Leg Press
+            34: 'step-ups.jpg',         // Step-ups
+            35: 'romanian-deadlifts.jpg', // Romanian Deadlifts
+            
+            // Arms Exercises
+            7: 'bicep-curls.jpg',       // Bicep Curls
+            25: 'hammer-curls.jpg',     // Hammer Curls
+            54: 'barbell-curls.jpg',    // Barbell Curls
+            26: 'concentration-curls.jpg', // Concentration Curls
+            8: 'tricep-dips.jpg',       // Tricep Dips
+            27: 'tricep-pushdowns.jpg', // Tricep Pushdowns
+            28: 'overhead-tricep-extension.jpg', // Overhead Tricep Extension
+            
+            // Shoulder Exercises
+            9: 'shoulder-press.jpg',    // Shoulder Press
+            42: 'lateral-raises.jpg',   // Lateral Raises
+            55: 'overhead-shoulder-press.jpg', // Overhead Shoulder Press
+            56: 'face-pulls.jpg',       // Face Pulls
+            43: 'front-raises.jpg',     // Front Raises
+            44: 'shrugs.jpg',           // Shrugs
+            
+            // Core/Abs Exercises
+            11: 'planks.jpg',           // Planks
+            36: 'side-planks.jpg',      // Side Planks
+            37: 'reverse-planks.jpg',   // Reverse Planks
+            12: 'crunches.jpg',         // Crunches
+            38: 'russian-twists.jpg',   // Russian Twists
+            39: 'leg-raises.jpg',       // Leg Raises
+            40: 'bicycle-crunches.jpg', // Bicycle Crunches
+            41: 'mountain-climbers.jpg', // Mountain Climbers
+            
+            // Glutes Exercises
+            13: 'glute-bridges.jpg',    // Glute Bridges
+            57: 'hip-thrusts.jpg',      // Hip Thrusts
+            46: 'donkey-kicks.jpg',     // Donkey Kicks
+            47: 'fire-hydrants.jpg',    // Fire Hydrants
+            48: 'bulgarian-split-squats.jpg', // Bulgarian Split Squats
+            
+            // Calves Exercises
+            14: 'calf-raises.jpg',      // Calf Raises
+            58: 'standing-calf-raises.jpg', // Standing Calf Raises
+            50: 'seated-calf-raises.jpg', // Seated Calf Raises
+            51: 'jump-rope.jpg',        // Jump Rope
+            52: 'box-jumps.jpg'         // Box Jumps
+        };
+        
+        const imageFileName = imageMap[exerciseId] || `exercise-${exerciseId}.jpg`;
         const imagePath = `images/exercises/${imageFileName}`;
         
         return `
