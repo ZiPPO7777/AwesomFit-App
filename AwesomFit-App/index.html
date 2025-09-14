@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitTrack - Your Personal Gym & Fitness Companion</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Navigation Header -->
+      <header class="header">
+        <div class="nav-container">
+          <div class="logo">
+            <i class="fas fa-dumbbell"></i>
+            <span>FitTrack</span>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <nav class="nav-desktop">
+            <a
+              href="#dashboard"
+              class="nav-link active"
+              data-section="dashboard"
+            >
+              <i class="fas fa-tachometer-alt"></i>
+              Dashboard
+            </a>
+            <a href="#workouts" class="nav-link" data-section="workouts">
+              <i class="fas fa-running"></i>
+              Workouts
+            </a>
+            <a href="#exercises" class="nav-link" data-section="exercises">
+              <i class="fas fa-dumbbell"></i>
+              Exercises
+            </a>
+            <a href="#progress" class="nav-link" data-section="progress">
+              <i class="fas fa-chart-line"></i>
+              Progress
+            </a>
+            <a href="#timer" class="nav-link" data-section="timer">
+              <i class="fas fa-stopwatch"></i>
+              Timer
+            </a>
+            <a href="#calculator" class="nav-link" data-section="calculator">
+              <i class="fas fa-calculator"></i>
+              Calculator
+            </a>
+          </nav>
+
+          <!-- Theme Toggle -->
+          <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button class="mobile-menu-toggle" id="mobileMenuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <nav class="nav-mobile" id="mobileNav">
+          <a href="#dashboard" class="nav-link active" data-section="dashboard">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#workouts" class="nav-link" data-section="workouts">
+            <i class="fas fa-running"></i>
+            <span>Workouts</span>
+          </a>
+          <a href="#exercises" class="nav-link" data-section="exercises">
+            <i class="fas fa-dumbbell"></i>
+            <span>Exercises</span>
+          </a>
+          <a href="#progress" class="nav-link" data-section="progress">
+            <i class="fas fa-chart-line"></i>
+            <span>Progress</span>
+          </a>
+          <a href="#timer" class="nav-link" data-section="timer">
+            <i class="fas fa-stopwatch"></i>
+            <span>Timer</span>
+          </a>
+          <a href="#calculator" class="nav-link" data-section="calculator">
+            <i class="fas fa-calculator"></i>
+            <span>Calculator</span>
+          </a>
+        </nav>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+          <div class="container">
+            <h1 class="section-title">Dashboard</h1>
+
+            <!-- Welcome Card -->
+            <div class="welcome-card">
+              <div class="welcome-content">
+                <h2>Welcome back!</h2>
+                <p>Ready to crush your fitness goals today?</p>
+              </div>
+              <div class="welcome-stats">
+                <div class="stat">
+                  <span class="stat-number" id="totalWorkouts">0</span>
+                  <span class="stat-label">Total Workouts</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number" id="weekStreak">0</span>
+                  <span class="stat-label">Week Streak</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+              <h3>Quick Actions</h3>
+              <div class="action-grid">
+                <button class="action-card" data-section="workouts">
+                  <i class="fas fa-play"></i>
+                  <span>Start Workout</span>
+                </button>
+                <button class="action-card" data-section="timer">
+                  <i class="fas fa-stopwatch"></i>
+                  <span>Start Timer</span>
+                </button>
+                <button class="action-card" data-section="exercises">
+                  <i class="fas fa-search"></i>
+                  <span>Browse Exercises</span>
+                </button>
+                <button class="action-card" data-section="progress">
+                  <i class="fas fa-chart-line"></i>
+                  <span>View Progress</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Today's Workout -->
+            <div class="todays-workout">
+              <h3>Today's Recommended Workout</h3>
+              <div class="workout-card" id="todaysWorkout">
+                <div class="workout-header">
+                  <h4>Upper Body Plan</h4>
+                  <span class="difficulty intermediate">Intermediate</span>
+                </div>
+                <p class="workout-description">
+                  Complete upper body strength training focusing on chest, back,
+                  shoulders, and arms
+                </p>
+                <div class="workout-details">
+                  <span><i class="fas fa-clock"></i> 45 min</span>
+                  <span><i class="fas fa-fire"></i> 320 cal</span>
+                  <span><i class="fas fa-dumbbell"></i> 7 exercises</span>
+                </div>
+                <button class="btn-primary" data-workout-id="1">
+                  Start Workout
+                </button>
+              </div>
+            </div>
+
+            <!-- Daily Tip -->
+            <div class="daily-tip">
+              <h3>💡 Daily Tip</h3>
+              <p id="dailyTipText">
+                Stay hydrated! Aim for at least 8 glasses of water throughout
+                the day.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Workout Plans Section -->
+        <section id="workouts" class="section">
+          <div class="container">
+            <h1 class="section-title">Workout Plans</h1>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+              <button class="tab active" data-filter="all">All</button>
+            </div>
+
+            <!-- Workout Grid -->
+            <div class="workout-grid" id="workoutGrid">
+              <!-- Workout cards will be dynamically generated -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Exercise Library Section -->
+        <section id="exercises" class="section">
+          <div class="container">
+            <h1 class="section-title">Exercise Library</h1>
+
+            <!-- Search and Filter -->
+            <div class="search-filter">
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input
+                  type="text"
+                  placeholder="Search exercises..."
+                  id="exerciseSearch"
+                />
+              </div>
+              <div class="muscle-filters">
+                <button class="filter-btn active" data-muscle="all">All</button>
+                <button class="filter-btn" data-muscle="chest">Chest</button>
+                <button class="filter-btn" data-muscle="back">Back</button>
+                <button class="filter-btn" data-muscle="arms">Arms</button>
+                <button class="filter-btn" data-muscle="legs">Legs</button>
+                <button class="filter-btn" data-muscle="abs">Abs</button>
+                <button class="filter-btn" data-muscle="shoulders">
+                  Shoulders
+                </button>
+                <button class="filter-btn" data-muscle="glutes">Glutes</button>
+                <button class="filter-btn" data-muscle="calves">Calves</button>
+              </div>
+            </div>
+
+            <!-- Exercise Grid -->
+            <div class="exercise-grid" id="exerciseGrid">
+              <!-- Exercise cards will be dynamically generated -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Exercise Detail Section -->
+        <section id="exercise-detail" class="section">
+          <div class="container">
+            <div class="exercise-detail-header">
+              <button class="back-btn" id="backToExercises">
+                <i class="fas fa-arrow-left"></i>
+                Back to Exercises
+              </button>
+              <h1 class="exercise-detail-title" id="exerciseDetailTitle">
+                Exercise Name
+              </h1>
+            </div>
+
+            <div class="exercise-detail-content">
+              <!-- Exercise Preview Section -->
+              <div class="exercise-preview-section">
+                <h3>Exercise Preview</h3>
+                <div class="preview-container">
+                  <!-- Exercise GIF Section -->
+                  <div class="exercise-gif-section">
+                    <h4>
+                      <i class="fas fa-play-circle"></i> Exercise Demonstration
+                    </h4>
+                    <div class="gif-upload-area" id="exerciseGifArea">
+                      <div class="upload-placeholder">
+                        <i class="fas fa-film"></i>
+                        <p>Exercise GIF will be displayed here</p>
+                        <small
+                          >Upload or drag your exercise demonstration GIF</small
+                        >
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Muscle Targeting Section -->
+                  <div class="muscle-targeting-section">
+                    <h4><i class="fas fa-crosshairs"></i> Muscle Targeting</h4>
+                    <div class="muscle-diagram-area" id="muscleDiagramArea">
+                      <div class="upload-placeholder">
+                        <i class="fas fa-user"></i>
+                        <p>Muscle targeting diagram will be displayed here</p>
+                        <small
+                          >Upload muscle diagram showing targeted areas</small
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Exercise Information Section -->
+              <div class="exercise-info-section">
+                <div class="exercise-meta">
+                  <div class="meta-item">
+                    <span class="meta-label">Primary Muscle:</span>
+                    <span class="meta-value exercise-primary-muscle"
+                      >Chest</span
+                    >
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-label">Secondary Muscles:</span>
+                    <span class="meta-value exercise-secondary-muscles"
+                      >Shoulders, Triceps</span
+                    >
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-label">Equipment:</span>
+                    <span class="meta-value exercise-equipment"
+                      >None (Bodyweight)</span
+                    >
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-label">Difficulty:</span>
+                    <span class="meta-value exercise-difficulty"
+                      >Intermediate</span
+                    >
+                  </div>
+                </div>
+
+                <div class="exercise-details">
+                  <div class="detail-section">
+                    <h4>
+                      <i class="fas fa-list-ol"></i> Step-by-Step Instructions
+                    </h4>
+                    <div
+                      class="instructions-content"
+                      id="exerciseDetailInstructions"
+                    >
+                      <!-- Instructions will be populated here -->
+                    </div>
+                  </div>
+
+                  <div class="detail-section">
+                    <h4>
+                      <i class="fas fa-lightbulb"></i> Pro Tips & Form Cues
+                    </h4>
+                    <div class="tips-content" id="exerciseDetailTips">
+                      <!-- Tips will be populated here -->
+                    </div>
+                  </div>
+
+                  <div class="detail-section">
+                    <h4>
+                      <i class="fas fa-exclamation-triangle"></i> Common
+                      Mistakes
+                    </h4>
+                    <div class="mistakes-content" id="exerciseDetailMistakes">
+                      <!-- Common mistakes will be populated here -->
+                    </div>
+                  </div>
+
+                  <div class="detail-section">
+                    <h4>
+                      <i class="fas fa-chart-line"></i> Progression & Variations
+                    </h4>
+                    <div
+                      class="variations-content"
+                      id="exerciseDetailVariations"
+                    >
+                      <!-- Variations will be populated here -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Progress Tracker Section -->
+        <section id="progress" class="section">
+          <div class="container">
+            <h1 class="section-title">Progress Tracker</h1>
+
+            <!-- Progress Header with Clear Button -->
+            <div class="progress-header">
+              <p class="progress-subtitle">
+                Track your fitness journey and see your improvements over time
+              </p>
+              <button class="clear-progress-btn" id="clearProgressBtn">
+                <i class="fas fa-trash-alt"></i>
+                Clear All Progress
+              </button>
+            </div>
+
+            <!-- Progress Overview -->
+            <div class="progress-overview">
+              <div class="progress-card">
+                <h3>This Week</h3>
+                <div class="progress-stat">
+                  <span class="number" id="weekWorkouts">0</span>
+                  <span class="label">Workouts Completed</span>
+                </div>
+              </div>
+              <div class="progress-card">
+                <h3>This Month</h3>
+                <div class="progress-stat">
+                  <span class="number" id="monthWorkouts">0</span>
+                  <span class="label">Total Sessions</span>
+                </div>
+              </div>
+              <div class="progress-card">
+                <h3>Calories Burned</h3>
+                <div class="progress-stat">
+                  <span class="number" id="totalCalories">0</span>
+                  <span class="label">This Month</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Workouts -->
+            <div class="recent-workouts">
+              <h3>Recent Workouts</h3>
+              <div class="workout-history" id="workoutHistory">
+                <!-- Recent workout entries will be generated here -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Timer Section -->
+        <section id="timer" class="section">
+          <div class="container">
+            <h1 class="section-title">Workout Timer</h1>
+
+            <!-- Timer Tabs -->
+            <div class="timer-tabs">
+              <button class="tab active" data-timer="workout">
+                Workout Timer
+              </button>
+              <button class="tab" data-timer="stopwatch">Stopwatch</button>
+              <button class="tab" data-timer="rest">Rest Timer</button>
+            </div>
+
+            <!-- Workout Timer -->
+            <div class="timer-container active" id="workoutTimer">
+              <!-- Compact Timer Display -->
+              <div class="compact-timer-display">
+                <div class="timer-digital">
+                  <div class="timer-time-compact" id="workoutTime">05:00</div>
+                  <div class="timer-status">Ready</div>
+                </div>
+              </div>
+
+              <!-- Inline Time Setting -->
+              <div class="inline-timer-settings">
+                <div class="time-setter-compact">
+                  <div class="time-input-compact">
+                    <input
+                      type="number"
+                      id="timerMinutes"
+                      min="0"
+                      max="59"
+                      value="5"
+                      placeholder="MM"
+                    />
+                    <span>:</span>
+                    <input
+                      type="number"
+                      id="timerSeconds"
+                      min="0"
+                      max="59"
+                      value="0"
+                      placeholder="SS"
+                    />
+                  </div>
+
+                  <div class="preset-buttons-compact">
+                    <button
+                      class="preset-compact"
+                      data-minutes="1"
+                      data-seconds="0"
+                    >
+                      1m
+                    </button>
+                    <button
+                      class="preset-compact active"
+                      data-minutes="5"
+                      data-seconds="0"
+                    >
+                      5m
+                    </button>
+                    <button
+                      class="preset-compact"
+                      data-minutes="10"
+                      data-seconds="0"
+                    >
+                      10m
+                    </button>
+                    <button
+                      class="preset-compact"
+                      data-minutes="15"
+                      data-seconds="0"
+                    >
+                      15m
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Compact Timer Controls -->
+              <div class="compact-timer-controls">
+                <button class="btn-compact btn-start" id="timerStart">
+                  <i class="fas fa-play"></i>
+                  Start
+                </button>
+                <button class="btn-compact btn-pause" id="timerPause">
+                  <i class="fas fa-pause"></i>
+                  Pause
+                </button>
+                <button class="btn-compact btn-reset" id="timerReset">
+                  <i class="fas fa-redo"></i>
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Stopwatch -->
+            <div class="timer-container" id="stopwatch">
+              <div class="stopwatch-display">
+                <div class="stopwatch-time-wrapper">
+                  <div class="stopwatch-main-time" id="stopwatchTime">
+                    00:00:00
+                  </div>
+                  <div class="stopwatch-label">Stopwatch</div>
+                </div>
+              </div>
+
+              <div class="stopwatch-controls">
+                <button class="control-btn start-btn" id="stopwatchStart">
+                  <i class="fas fa-play"></i>
+                  Start
+                </button>
+                <button class="control-btn pause-btn" id="stopwatchPause">
+                  <i class="fas fa-pause"></i>
+                  Pause
+                </button>
+                <button class="control-btn reset-btn" id="stopwatchReset">
+                  <i class="fas fa-redo"></i>
+                  Reset
+                </button>
+                <button class="control-btn lap-btn" id="stopwatchLap">
+                  <i class="fas fa-flag"></i>
+                  Lap
+                </button>
+              </div>
+
+              <div class="lap-times-container">
+                <div class="lap-header">Lap Times</div>
+                <div class="lap-list" id="lapTimes"></div>
+              </div>
+            </div>
+
+            <!-- Rest Timer -->
+            <div class="timer-container" id="restTimer">
+              <div class="rest-timer-display">
+                <div class="rest-time-wrapper">
+                  <div class="rest-main-time" id="restTime">01:30</div>
+                  <div class="rest-label">Rest Time</div>
+                  <div class="rest-progress-bar">
+                    <div class="progress-fill-bar" id="restProgressBar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rest-presets">
+                <button class="preset-btn" data-time="30">30s</button>
+                <button class="preset-btn active" data-time="90">1:30</button>
+                <button class="preset-btn" data-time="120">2:00</button>
+                <button class="preset-btn" data-time="180">3:00</button>
+                <button class="preset-btn" data-time="300">5:00</button>
+              </div>
+
+              <div class="rest-controls">
+                <button class="control-btn start-btn" id="restStart">
+                  <i class="fas fa-play"></i>
+                  Start
+                </button>
+                <button class="control-btn pause-btn" id="restPause">
+                  <i class="fas fa-pause"></i>
+                  Pause
+                </button>
+                <button class="control-btn reset-btn" id="restReset">
+                  <i class="fas fa-redo"></i>
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calculator" class="section">
+          <div class="container">
+            <h1 class="section-title">Fitness Calculator</h1>
+            <p class="section-subtitle">
+              Calculate your fitness metrics with our professional tools
+            </p>
+
+            <!-- Calculator Tabs -->
+            <div class="calc-tabs">
+              <button class="calc-tab active" data-calc="bmi">
+                <i class="fas fa-weight"></i>
+                <span>BMI Calculator</span>
+              </button>
+              <button class="calc-tab" data-calc="calories">
+                <i class="fas fa-fire"></i>
+                <span>Calorie Calculator</span>
+              </button>
+              <button class="calc-tab" data-calc="body-fat">
+                <i class="fas fa-chart-pie"></i>
+                <span>Body Fat</span>
+              </button>
+            </div>
+
+            <!-- BMI Calculator -->
+            <div class="calculator-container active" id="bmiCalculator">
+              <div class="calc-card">
+                <div class="calc-header">
+                  <div class="calc-icon">
+                    <i class="fas fa-weight"></i>
+                  </div>
+                  <div class="calc-title">
+                    <h3>BMI Calculator</h3>
+                    <p>
+                      Body Mass Index measures your body fat based on height and
+                      weight
+                    </p>
+                  </div>
+                </div>
+
+                <div class="calc-form">
+                  <div class="input-grid">
+                    <div class="input-group">
+                      <label for="height">
+                        <i class="fas fa-ruler-vertical"></i>
+                        Height
+                      </label>
+                      <div class="input-wrapper">
+                        <input type="number" id="height" placeholder="170" />
+                        <span class="input-unit">cm</span>
+                      </div>
+                    </div>
+                    <div class="input-group">
+                      <label for="weight">
+                        <i class="fas fa-weight-hanging"></i>
+                        Weight
+                      </label>
+                      <div class="input-wrapper">
+                        <input type="number" id="weight" placeholder="70" />
+                        <span class="input-unit">kg</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button class="calc-btn" id="calculateBMI">
+                    <i class="fas fa-calculator"></i>
+                    Calculate BMI
+                  </button>
+
+                  <div class="result-card" id="bmiResult"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calorie Calculator -->
+            <div class="calculator-container" id="calorieCalculator">
+              <div class="calc-card">
+                <div class="calc-header">
+                  <div class="calc-icon">
+                    <i class="fas fa-fire"></i>
+                  </div>
+                  <div class="calc-title">
+                    <h3>Daily Calorie Calculator</h3>
+                    <p>
+                      Calculate your daily calorie needs based on your lifestyle
+                      and goals
+                    </p>
+                  </div>
+                </div>
+
+                <div class="calc-form">
+                  <div class="input-grid">
+                    <div class="input-group">
+                      <label for="age">
+                        <i class="fas fa-birthday-cake"></i>
+                        Age
+                      </label>
+                      <div class="input-wrapper">
+                        <input type="number" id="age" placeholder="25" />
+                        <span class="input-unit">years</span>
+                      </div>
+                    </div>
+                    <div class="input-group">
+                      <label for="calHeight">
+                        <i class="fas fa-ruler-vertical"></i>
+                        Height
+                      </label>
+                      <div class="input-wrapper">
+                        <input type="number" id="calHeight" placeholder="170" />
+                        <span class="input-unit">cm</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="input-grid">
+                    <div class="input-group">
+                      <label for="calWeight">
+                        <i class="fas fa-weight-hanging"></i>
+                        Weight
+                      </label>
+                      <div class="input-wrapper">
+                        <input type="number" id="calWeight" placeholder="70" />
+                        <span class="input-unit">kg</span>
+                      </div>
+                    </div>
+                    <div class="input-group">
+                      <label for="gender">
+                        <i class="fas fa-venus-mars"></i>
+                        Gender
+                      </label>
+                      <div class="select-wrapper">
+                        <select id="gender">
+                          <option value="male">Male</option>
+                          <option value="female">Female</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="input-group full-width">
+                    <label for="activity">
+                      <i class="fas fa-running"></i>
+                      Activity Level
+                    </label>
+                    <div class="select-wrapper">
+                      <select id="activity">
+                        <option value="1.2">
+                          Sedentary (little/no exercise)
+                        </option>
+                        <option value="1.375">
+                          Light (light exercise 1-3 days/week)
+                        </option>
+                        <option value="1.55">
+                          Moderate (moderate exercise 3-5 days/week)
+                        </option>
+                        <option value="1.725">
+                          Active (hard exercise 6-7 days/week)
+                        </option>
+                        <option value="1.9">
+                          Very Active (very hard exercise, physical job)
+                        </option>
+                      </select>
+                      <i class="fas fa-chevron-down"></i>
+                    </div>
+                  </div>
+
+                  <button class="calc-btn" id="calculateCalories">
+                    <i class="fas fa-calculator"></i>
+                    Calculate Calories
+                  </button>
+
+                  <div class="result-card" id="calorieResult"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Body Fat Calculator -->
+            <div class="calculator-container" id="bodyFatCalculator">
+              <div class="calc-card">
+                <div class="calc-header">
+                  <div class="calc-icon">
+                    <i class="fas fa-chart-pie"></i>
+                  </div>
+                  <div class="calc-title">
+                    <h3>Body Fat Percentage</h3>
+                    <p>
+                      Calculate your body fat percentage using the US Navy
+                      method
+                    </p>
+                  </div>
+                </div>
+
+                <div class="calc-form">
+                  <div class="input-grid">
+                    <div class="input-group">
+                      <label for="bfGender">
+                        <i class="fas fa-venus-mars"></i>
+                        Gender
+                      </label>
+                      <div class="select-wrapper">
+                        <select id="bfGender">
+                          <option value="male">Male</option>
+                          <option value="female">Female</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                      </div>
+                    </div>
+                    <div class="input-group">
+                      <label for="bfHeight">
+                        <i class="fas fa-ruler-vertical"></i>
+                        Height
+                      </label>
+                      <div class="input-wrapper">
+                        <input type="number" id="bfHeight" placeholder="170" />
+                        <span class="input-unit">cm</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="input-grid">
+                    <div class="input-group">
+                      <label for="waist">
+                        <i class="fas fa-tape"></i>
+                        Waist
+                      </label>
+                      <div class="input-wrapper">
+                        <input type="number" id="waist" placeholder="80" />
+                        <span class="input-unit">cm</span>
+                      </div>
+                    </div>
+                    <div class="input-group">
+                      <label for="neck">
+                        <i class="fas fa-head-side-virus"></i>
+                        Neck
+                      </label>
+                      <div class="input-wrapper">
+                        <input type="number" id="neck" placeholder="35" />
+                        <span class="input-unit">cm</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="input-group" id="hipGroup" style="display: none">
+                    <label for="hip">
+                      <i class="fas fa-tape"></i>
+                      Hip (for females)
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="number" id="hip" placeholder="90" />
+                      <span class="input-unit">cm</span>
+                    </div>
+                  </div>
+
+                  <button class="calc-btn" id="calculateBodyFat">
+                    <i class="fas fa-calculator"></i>
+                    Calculate Body Fat
+                  </button>
+
+                  <div class="result-card" id="bodyFatResult"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Custom Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Custom Confirmation Modal -->
+    <div class="custom-modal-overlay" id="confirmationModal">
+      <div class="custom-modal">
+        <div class="custom-modal-header">
+          <h3 id="confirmationTitle">Confirm Action</h3>
+        </div>
+        <div class="custom-modal-body">
+          <div class="confirmation-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <p id="confirmationMessage">Are you sure you want to proceed?</p>
+        </div>
+        <div class="custom-modal-footer">
+          <button class="modal-btn cancel-btn" id="confirmationCancel">
+            Cancel
+          </button>
+          <button class="modal-btn confirm-btn" id="confirmationConfirm">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div class="custom-modal-overlay" id="alertModal">
+      <div class="custom-modal">
+        <div class="custom-modal-header">
+          <h3 id="alertTitle">Notification</h3>
+        </div>
+        <div class="custom-modal-body">
+          <div class="alert-icon">
+            <i class="fas fa-info-circle"></i>
+          </div>
+          <p id="alertMessage">Message content</p>
+        </div>
+        <div class="custom-modal-footer">
+          <button class="modal-btn confirm-btn" id="alertOk">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
